@@ -4,6 +4,7 @@
   rustPlatform,
   pkg-config,
   libusb1,
+  cacert,
   versionCheckHook,
   src,
 }:
@@ -16,6 +17,11 @@ rustPlatform.buildRustPackage {
   strictDeps = true;
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libusb1 ];
+
+  nativeCheckInputs = [ cacert ];
+  preCheck = ''
+    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+  '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
