@@ -7,6 +7,10 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    qmk-zsa = {
+      url = "git+https://github.com/zsa/qmk_firmware?ref=firmware25&submodules=1&shallow=1";
+      flake = false;
+    };
   };
 
   outputs =
@@ -17,6 +21,10 @@
         "aarch64-linux"
         "x86_64-linux"
       ];
+
+      flake = {
+        sources.zsa = inputs.qmk-zsa;
+      };
 
       perSystem =
         { pkgs, lib, ... }:

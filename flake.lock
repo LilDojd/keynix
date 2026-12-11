@@ -3,7 +3,8 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "qmk-zsa": "qmk-zsa"
       }
     },
     "flake-parts": {
@@ -40,6 +41,26 @@
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "qmk-zsa": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796046047,
+        "narHash": "sha256-0H1ySYCUh1VBAlzEtkWVLenhHg/SzjtLcHzvS0a+/4E=",
+        "ref": "firmware25",
+        "rev": "8ba779f0b1e80795363d3be2d1ada32d73802165",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/zsa/qmk_firmware"
+      },
+      "original": {
+        "ref": "firmware25",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/zsa/qmk_firmware"
       }
     }
   },
