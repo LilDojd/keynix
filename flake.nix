@@ -11,10 +11,17 @@
       url = "git+https://github.com/zsa/qmk_firmware?ref=firmware25&submodules=1&shallow=1";
       flake = false;
     };
+    zapp = {
+      url = "github:zsa/zapp";
+      flake = false;
+    };
   };
 
   outputs =
     inputs:
+    let
+      zappFor = pkgs: pkgs.callPackage ./pkgs/zapp.nix { src = inputs.zapp; };
+    in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "aarch64-darwin"
@@ -30,6 +37,8 @@
         { pkgs, lib, ... }:
         {
           formatter = pkgs.nixfmt-tree;
+
+          packages.zapp = zappFor pkgs;
 
           checks.render-tests =
             let

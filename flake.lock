@@ -4,7 +4,8 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
-        "qmk-zsa": "qmk-zsa"
+        "qmk-zsa": "qmk-zsa",
+        "zapp": "zapp"
       }
     },
     "flake-parts": {
@@ -62,6 +63,22 @@
         "type": "git",
         "url": "https://github.com/zsa/qmk_firmware"
       }
+    },
+    "zapp": {
+      "locked": {
+        "lastModified": 1796378016,
+        "narHash": "sha256-S2kDRBZKqHMxnyAVeXyKMszrgYcEUWtsjCPSXstzQgU=",
+        "owner": "zsa",
+        "repo": "zapp",
+        "rev": "e0fbf2e1ed3952090c4d71c815708b420583a205",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zsa",
+        "repo": "zapp",
+        "type": "github"
+      },
+      "flake": false
     }
   },
   "root": "root",

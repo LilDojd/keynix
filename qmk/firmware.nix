@@ -1,6 +1,8 @@
 {
   stdenvNoCC,
   qmk,
+  callPackage,
+  zapp,
   name,
   version,
   source,
@@ -39,5 +41,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru = { inherit keymap; };
+  passthru = {
+    inherit keymap;
+    flash = callPackage ./flash.nix {
+      inherit name zapp;
+      firmware = finalAttrs.finalPackage;
+    };
+  };
 })
