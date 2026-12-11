@@ -30,7 +30,10 @@
         "x86_64-linux"
       ];
 
-      imports = [ flakeModule ];
+      imports = [
+        flakeModule
+        ./examples/voyager
+      ];
 
       flake = {
         flakeModules.default = flakeModule;
@@ -38,11 +41,18 @@
       };
 
       perSystem =
-        { pkgs, lib, ... }:
+        {
+          config,
+          pkgs,
+          lib,
+          ...
+        }:
         {
           formatter = pkgs.nixfmt-tree;
 
           packages.zapp = zappFor pkgs;
+
+          checks.voyager = config.packages.voyager;
 
           checks.render-tests =
             let
