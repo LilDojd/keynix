@@ -38,6 +38,7 @@
         FLOW_TAP_TERM = 180;
 
         AUTOMOUSE_LAYER = config.layerIndex.mouse;
+        AUTOMOUSE_TIMEOUT = 450;
         AUTOMOUSE_THRESHOLD = 10;
         AUTOMOUSE_SCROLL_THRESHOLD = "AUTOMOUSE_THRESHOLD / NAVIGATOR_SCROLL_DIVIDER";
         AUTOMOUSE_ONESHOT_TRACKBALL = "false";
@@ -63,7 +64,6 @@
         CPI_DN = "NAVIGATOR_DEC_CPI";
         CPI_UP = "NAVIGATOR_INC_CPI";
         AIM = "NAVIGATOR_AIM";
-        SCR_TOG = "TOGGLE_SCROLL";
         SCR_DRG = "DRAG_SCROLL";
         RGB_NXT = "RGB_MODE_FORWARD";
       };
@@ -112,10 +112,10 @@
         {
           name = "mouse";
           keys = ''
-            CPI_DN CPI_UP  ___        ___        ___        QK_LLCK      ___ ___ ___ ___ ___ ___
-            ___    ___     KC_MS_BTN4 KC_MS_BTN3 KC_MS_BTN5 SCR_TOG      ___ ___ ___ ___ ___ ___
-            ___    KC_LGUI KC_LSFT    KC_MS_BTN2 KC_MS_BTN1 SCR_DRG      ___ ___ ___ ___ ___ ___
-            ___    KC_LCTL KC_LALT    LGUI(KC_C) LGUI(KC_V) AIM          ___ ___ ___ ___ ___ ___
+            CPI_DN CPI_UP  ___        ___        ___        ___          ___ ___ ___ ___ ___ ___
+            ___    ___     ___        KC_MS_BTN3 ___        AIM          ___ ___ ___ ___ ___ ___
+            ___    ___     ___        KC_MS_BTN2 KC_MS_BTN1 SCR_DRG      ___ ___ ___ ___ ___ ___
+            ___    ___     ___        LGUI(KC_C) LGUI(KC_V) ___          ___ ___ ___ ___ ___ ___
                                                        ___  ___          ___ ___
           '';
         }
