@@ -21,6 +21,7 @@
     inputs:
     let
       zappFor = pkgs: pkgs.callPackage ./pkgs/zapp.nix { src = inputs.zapp; };
+      flakeModule = import ./qmk/module.nix { inherit zappFor; };
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
@@ -29,7 +30,10 @@
         "x86_64-linux"
       ];
 
+      imports = [ flakeModule ];
+
       flake = {
+        flakeModules.default = flakeModule;
         sources.zsa = inputs.qmk-zsa;
       };
 
