@@ -19,9 +19,17 @@
       ];
 
       perSystem =
-        { pkgs, ... }:
+        { pkgs, lib, ... }:
         {
           formatter = pkgs.nixfmt-tree;
+
+          checks.render-tests =
+            let
+              failures = lib.runTests (import ./tests/render.nix { inherit lib; });
+            in
+            pkgs.runCommand "render-tests" { } (
+              if failures == [ ] then "touch $out" else throw (lib.generators.toPretty { } failures)
+            );
         };
     };
 }
