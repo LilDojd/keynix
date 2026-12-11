@@ -37,6 +37,7 @@
 
       flake = {
         flakeModules.default = flakeModule;
+        nixosModules.default = import ./nixos { inherit zappFor; };
         sources.zsa = inputs.qmk-zsa;
       };
 
